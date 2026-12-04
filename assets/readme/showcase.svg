@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="440" viewBox="0 0 1200 440"
+     role="img" aria-labelledby="sh-title sh-desc">
+  <title id="sh-title">MicroClicker Pro UI Showcase — Magnetic HUD, Quick Settings, and System Tray</title>
+  <desc id="sh-desc">Three-panel visual guide showing the edge-docking HUD states, the Quick Settings window with Administrator readiness status, and the Windows System Tray menu.</desc>
+
+  <rect width="1200" height="440" rx="24" fill="#090d16"/>
+  <rect x="2" y="2" width="1196" height="436" rx="22" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Panel 1: 4-Edge Magnetic Snapping HUD -->
+  <g transform="translate(36, 36)">
+    <rect x="0" y="0" width="352" height="368" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="800" fill="#f8fafc">1. Edge-Docking HUD</text>
+    <text x="24" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Snaps 12px from nearest border</text>
+
+    <!-- Mini Monitor Frame -->
+    <rect x="24" y="86" width="304" height="206" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+    <!-- Snap Arrows -->
+    <path d="M 176 189 L 62 189 M 74 181 L 60 189 L 74 197" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <path d="M 176 189 L 288 189 M 276 181 L 290 189 L 276 197" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+
+    <!-- Docked Left: OFF -->
+    <g transform="translate(36, 145)">
+      <rect x="0" y="0" width="84" height="84" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <text x="42" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#38bdf8">F</text>
+      <text x="42" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#94a3b8">RAPID~</text>
+      <rect x="6" y="56" width="72" height="22" rx="4" fill="#1e293b"/>
+      <text x="42" y="72" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#94a3b8">OFF</text>
+    </g>
+
+    <!-- Docked Right: ON -->
+    <g transform="translate(232, 145)">
+      <rect x="0" y="0" width="84" height="84" rx="10" fill="#064e3b" stroke="#22c55e" stroke-width="2"/>
+      <text x="42" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#4ade80">F</text>
+      <text x="42" y="48" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#86efac">RAPID~</text>
+      <rect x="6" y="56" width="72" height="22" rx="4" fill="#15803d"/>
+      <text x="42" y="72" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#ffffff">ON</text>
+    </g>
+
+    <text x="24" y="324" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" fill="#cbd5e1">Click: Toggle  •  Drag: Snap</text>
+    <text x="24" y="348" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" fill="#38bdf8">2x Click: Rapid / Hold</text>
+  </g>
+
+  <!-- Panel 2: Quick Settings Dialog (Actual Tkinter Window Replica) -->
+  <g transform="translate(414, 36)">
+    <rect x="0" y="0" width="372" height="368" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="186" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#38bdf8">Quick Settings</text>
+    <text x="186" y="66" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#4ade80">✓ Administrator (Game Ready)</text>
+
+    <!-- Form Surface (#1e293b) -->
+    <rect x="20" y="84" width="332" height="202" rx="12" fill="#1e293b"/>
+
+    <text x="36" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Key / Mouse:</text>
+    <rect x="202" y="94" width="134" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="220" y="117" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" fill="#f8fafc">f</text>
+
+    <text x="36" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Mode:</text>
+    <rect x="202" y="140" width="134" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="220" y="163" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" fill="#f8fafc">rapid</text>
+
+    <text x="36" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Delay (sec):</text>
+    <rect x="202" y="186" width="134" height="34" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="220" y="209" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" fill="#f8fafc">0.05</text>
+
+    <!-- Checkbox -->
+    <rect x="36" y="240" width="22" height="22" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M 41 251 L 45 256 L 54 246" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="257" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#38bdf8">Human Timing Jitter</text>
+
+    <!-- Buttons -->
+    <rect x="20" y="302" width="214" height="44" rx="8" fill="#0284c7"/>
+    <text x="127" y="330" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#ffffff">Save &amp; Apply</text>
+    <rect x="246" y="302" width="106" height="44" rx="8" fill="#dc2626"/>
+    <text x="299" y="330" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#ffffff">Quit App</text>
+  </g>
+
+  <!-- Panel 3: Native Win32 System Tray -->
+  <g transform="translate(812, 36)">
+    <rect x="0" y="0" width="352" height="368" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+    <text x="24" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="800" fill="#f8fafc">3. Native System Tray</text>
+    <text x="24" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Shell_NotifyIconW context menu</text>
+
+    <!-- Context Menu Card -->
+    <rect x="24" y="88" width="304" height="202" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <rect x="34" y="100" width="284" height="38" rx="8" fill="#064e3b"/>
+    <text x="48" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#4ade80">▶ MicroClicker: Start (F6)</text>
+    <line x1="36" y1="148" x2="316" y2="148" stroke="#334155" stroke-width="1"/>
+    <text x="48" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#cbd5e1">Toggle HUD Overlay</text>
+    <text x="48" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#cbd5e1">Settings &amp; Profiles...</text>
+    <line x1="36" y1="228" x2="316" y2="228" stroke="#334155" stroke-width="1"/>
+    <text x="48" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#f87171">✕ Exit MicroClicker</text>
+
+    <text x="24" y="324" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" fill="#cbd5e1">Left-Click Tray: Quick Toggle</text>
+    <text x="24" y="348" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" fill="#94a3b8">2x Click Tray: Settings</text>
+  </g>
+</svg>

@@ -1,32 +1,36 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="MicroClicker Pro — Windows DirectInput auto-presser and auto-clicker with a 62x62 non-activating floating HUD">
+  <img src="./assets/readme/hero.gif" width="100%" alt="MicroClicker Pro animated preview showing F6 toggling the 62x62 floating HUD from OFF to ON and skipping game dialogue via DirectInput scancode 0x21 without stealing window focus">
 </p>
 
 <p align="center">
   <a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest">
     <img src="https://img.shields.io/github/v/release/AhmedContainAssem/auto-clicker?label=Release&style=for-the-badge&color=38bdf8&labelColor=0f172a" alt="Latest Release" />
   </a>
-  <a href="#-download-for-windows-ready-to-run">
+  <a href="#download--start-in-10-seconds">
     <img src="https://img.shields.io/badge/Platform-Windows_10_%2F_11-22c55e?style=for-the-badge&logo=windows&logoColor=22c55e&labelColor=0f172a" alt="Windows 10 and 11" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge&labelColor=0f172a" alt="MIT License" />
   </a>
-  <a href="#-run-from-source-or-build-exe">
+  <a href="#architecture-source--build">
     <img src="https://img.shields.io/badge/Python-StdLib_Only-4ade80?style=for-the-badge&logo=python&logoColor=4ade80&labelColor=0f172a" alt="Pure Python Standard Library" />
   </a>
 </p>
 
----
+<br/>
 
-## ⬇️ Download for Windows (Ready to Run)
+<p align="center" id="download--start-in-10-seconds">
+  <img src="./assets/readme/section-download.svg" width="100%" alt="01 Download and Start in 10 Seconds">
+</p>
+
+<div align="center">
 
 <table>
   <tr>
     <td align="center" width="840">
       <br/>
       <a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest/download/AutoClickerPro.exe">
-        <img src="https://img.shields.io/badge/DOWNLOAD_NOW-AutoClickerPro.exe_(Windows_EXE)-22c55e?style=for-the-badge&logo=windows&logoColor=090d16&labelColor=22c55e&color=0f172a" height="48" alt="Download AutoClickerPro.exe" />
+        <img src="https://img.shields.io/badge/DOWNLOAD_NOW-AutoClickerPro.exe_(Windows_EXE)-22c55e?style=for-the-badge&logo=windows&logoColor=090d16&labelColor=22c55e&color=0f172a" height="50" alt="Download AutoClickerPro.exe" />
       </a>
       <br/><br/>
       <h3>
@@ -48,53 +52,28 @@
   </tr>
 </table>
 
----
+</div>
 
-## ⚙️ How It Works
+<br/>
 
 <p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="Three-step workflow: UAC elevation for Windows UIPI, WS_EX_NOACTIVATE plus MA_NOACTIVATE to avoid stealing focus, and KEYEVENTF_SCANCODE via SendInput">
+  <img src="./assets/readme/section-showcase.svg" width="100%" alt="02 Interface, Quick Settings and System Tray">
 </p>
 
-Standard auto-clickers fail inside elevated Windows games for two reasons: Windows **UIPI** silently drops `SendInput` and `GetAsyncKeyState` from non-admin tools, and clicking a normal overlay steals foreground focus so fullscreen games minimize.
+<p align="center">
+  <img src="./assets/readme/showcase.svg" width="100%" alt="Three-panel UI showcase: 62x62 magnetic HUD states, Quick Settings modal with Administrator status, and Win32 System Tray menu">
+</p>
 
-**MicroClicker Pro** solves both cleanly:
-- **Matches Game Privileges (`win32_platform.py`):** Embeds a UAC Administrator manifest (`--uac-admin` in `build.py`) and auto-elevates via `ShellExecuteW("runas")` when launched from source.
-- **Never Steals Focus (`overlay_ui.py`):** Applies `WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW` and subclasses `WM_MOUSEACTIVATE` to return `MA_NOACTIVATE` (`3`), keeping the game active when clicking or dragging the `62×62` HUD in Borderless Windowed mode.
-- **Hardware Scancodes (`hardware_input.py`):** Pre-allocates a single reusable Win32 `INPUT` struct and dispatches `KEYEVENTF_SCANCODE` with `1ms` OS timer resolution (`timeBeginPeriod(1)`).
-
-> **Note for Exclusive Fullscreen:** Use the **`F6` hotkey** directly inside Exclusive Fullscreen games. Windows DXGI minimizes Exclusive Fullscreen if any external window receives a mouse click; use **Borderless Windowed** if you prefer clicking the floating HUD.
-
----
-
-## 🎮 Controls & Game Presets
-
-### HUD & Tray Controls
+### Controls & Presets
 
 | Action | Result |
 |---|---|
 | **`F6` Key** | Global toggle **ON / OFF** from inside any game |
 | **Left-Click HUD** | Toggle **ON / OFF** without stealing game focus |
-| **Drag & Release HUD** | Reposition anywhere and magnetically snap to the nearest screen edge |
+| **Drag & Release HUD** | Reposition anywhere and magnetically snap 12px from the nearest screen edge |
 | **Double-Click HUD** | Switch between `rapid` and `hold` modes |
 | **Right-Click HUD** | Open Quick Settings (`target`, `mode`, `delay`, `humanize`, Admin status) or quit |
 | **System Tray Icon** | Left-click to toggle; right-click for menu (`Start/Stop`, `Show/Hide HUD`, `Settings`, `Exit`) |
-
-### Configuration (`config.json`)
-
-Settings save next to `AutoClickerPro.exe` (or `main.py` when run from source):
-
-```json
-{
-  "target": "f",
-  "is_mouse": false,
-  "mode": "rapid",
-  "delay": 0.05,
-  "humanize": true,
-  "jitter_amount": 0.015,
-  "toggle_hotkey_vk": 117
-}
-```
 
 | Game / Use Case | Target | Mode | Delay | Humanize |
 |---|---|---|---|---|
@@ -103,11 +82,31 @@ Settings save next to `AutoClickerPro.exe` (or `main.py` when run from source):
 | **Minecraft (Mining / Attack)** | `left` | `hold` / `rapid` | `0.05s` | `true` |
 | **Shooters (Semi-Auto Rapid)** | `left` | `rapid` | `0.08s` | `true` |
 
-More recipes in [docs/GAME_PROFILES.md](docs/GAME_PROFILES.md). *(Check each game's Terms of Service before using input automation.)*
+More presets in [docs/GAME_PROFILES.md](docs/GAME_PROFILES.md). Settings persist in `config.json` next to `AutoClickerPro.exe` (or `main.py`). *(Check each game's Terms of Service before using input automation.)*
 
----
+<br/>
 
-## 🏗️ Architecture
+<p align="center">
+  <img src="./assets/readme/section-how.svg" width="100%" alt="03 Why It Works Inside Elevated Games">
+</p>
+
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="Three-step workflow: UAC elevation for Windows UIPI, WS_EX_NOACTIVATE plus MA_NOACTIVATE to avoid stealing focus, and KEYEVENTF_SCANCODE via SendInput">
+</p>
+
+Standard auto-clickers fail inside elevated Windows games because Windows **UIPI** silently drops `SendInput` and `GetAsyncKeyState` from non-admin tools, and clicking a normal overlay steals foreground focus so fullscreen games minimize.
+
+- **Matches Game Privileges (`win32_platform.py`):** Embeds a UAC Administrator manifest (`--uac-admin` in `build.py`) and auto-elevates via `ShellExecuteW("runas")` when launched from source.
+- **Never Steals Focus (`overlay_ui.py`):** Applies `WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW` and subclasses `WM_MOUSEACTIVATE` to return `MA_NOACTIVATE` (`3`), keeping the game active when clicking or dragging the HUD in Borderless Windowed mode.
+- **Hardware Scancodes (`hardware_input.py`):** Pre-allocates a single reusable Win32 `INPUT` struct and dispatches `KEYEVENTF_SCANCODE` with `1ms` OS timer resolution (`timeBeginPeriod(1)`).
+
+> **Exclusive Fullscreen Tip:** Use the **`F6` hotkey** directly inside Exclusive Fullscreen games. Windows DXGI minimizes Exclusive Fullscreen if any external window receives a mouse click; switch to **Borderless Windowed** if you prefer clicking the floating HUD.
+
+<br/>
+
+<p align="center" id="architecture-source--build">
+  <img src="./assets/readme/section-presets.svg" width="100%" alt="04 Architecture, Source and Build">
+</p>
 
 <p align="center">
   <img src="./assets/readme/architecture.svg" width="100%" alt="Modular architecture connecting main.py to auto_clicker.py, hardware_input.py, overlay_ui.py, win32_platform.py, and tray_manager.py">
@@ -124,9 +123,7 @@ More recipes in [docs/GAME_PROFILES.md](docs/GAME_PROFILES.md). *(Check each gam
 | [build.py](build.py) | PyInstaller `--onefile --uac-admin` build pipeline for `dist/AutoClickerPro.exe` |
 | [test_clicker.py](test_clicker.py) | Unit test suite (`unittest`) for scancodes, engine stop timing, and Win32 styles |
 
----
-
-## 🛠️ Run from Source or Build EXE
+### Run from Source or Build EXE
 
 Runs on **100% Python Standard Library** (Python 3.11+ on Windows 10/11).
 

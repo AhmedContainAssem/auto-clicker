@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="110" viewBox="0 0 1200 110"
+     role="img" aria-labelledby="sec2-title sec2-desc">
+  <title id="sec2-title">02 — Interface, Quick Settings and System Tray</title>
+  <desc id="sec2-desc">Section header showcasing the floating HUD, Quick Settings modal, and Windows System Tray menu.</desc>
+  <rect width="1200" height="110" rx="18" fill="#090d16"/>
+  <rect x="2" y="2" width="1196" height="106" rx="16" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <rect x="28" y="25" width="70" height="60" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="63" y="64" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="26" font-weight="800" fill="#38bdf8">02</text>
+  <text x="120" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#f8fafc">Interface, Quick Settings &amp; System Tray</text>
+  <text x="120" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">Edge-snapping 62×62 HUD, live config editor, and Win32 taskbar tray control.</text>
+</svg>
