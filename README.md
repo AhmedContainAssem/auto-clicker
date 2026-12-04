@@ -30,6 +30,17 @@
 [![License](https://img.shields.io/badge/License-MIT-00f3ff?style=for-the-badge&labelColor=070b14)](LICENSE)
 [![Repo Stars](https://img.shields.io/github/stars/AhmedContainAssem/auto-clicker?style=for-the-badge&color=ff00ea&labelColor=070b14)](https://github.com/AhmedContainAssem/auto-clicker/stargazers)
 
+<br/><br/>
+
+<!-- Direct Download Buttons -->
+<a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest/download/AutoClickerPro.exe">
+  <img src="https://img.shields.io/badge/⬇_Download_AutoClickerPro.exe-Latest_Windows_EXE-00ffaa?style=for-the-badge&logo=windows&logoColor=00ffaa&labelColor=070b14" alt="Download AutoClickerPro.exe" />
+</a>
+&nbsp;
+<a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest">
+  <img src="https://img.shields.io/github/v/release/AhmedContainAssem/auto-clicker?label=Release%20Page&style=for-the-badge&color=00f3ff&labelColor=070b14" alt="Latest Release Page" />
+</a>
+
 <br/>
 
 <!-- Animated Glowing Line Divider -->
