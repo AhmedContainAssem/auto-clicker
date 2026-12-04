@@ -32,14 +32,37 @@
 
 <br/><br/>
 
-<!-- Direct Download Buttons -->
-<a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest/download/AutoClickerPro.exe">
-  <img src="https://img.shields.io/badge/⬇_Download_AutoClickerPro.exe-Latest_Windows_EXE-00ffaa?style=for-the-badge&logo=windows&logoColor=00ffaa&labelColor=070b14" alt="Download AutoClickerPro.exe" />
-</a>
-&nbsp;
-<a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest">
-  <img src="https://img.shields.io/github/v/release/AhmedContainAssem/auto-clicker?label=Release%20Page&style=for-the-badge&color=00f3ff&labelColor=070b14" alt="Latest Release Page" />
-</a>
+<!-- Prominent Non-Tech Download Section -->
+<h2>⬇️ Download for Windows (Ready to Run)</h2>
+
+<table>
+  <tr>
+    <td align="center" width="760">
+      <br/>
+      <a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest/download/AutoClickerPro.exe">
+        <img src="https://img.shields.io/badge/DOWNLOAD_NOW-AutoClickerPro.exe_(Windows_10_%2F_11)-00ffaa?style=for-the-badge&logo=windows&logoColor=070b14&labelColor=00ffaa&color=070b14" height="48" alt="Download AutoClickerPro.exe" />
+      </a>
+      <br/><br/>
+      <h3>
+        👉 <a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest/download/AutoClickerPro.exe"><b>Click Here to Download AutoClickerPro.exe (No Installation Needed)</b></a>
+      </h3>
+      <p>
+        <sub>
+          Or view all files on the <a href="https://github.com/AhmedContainAssem/auto-clicker/releases/latest"><b>Releases Page</b></a>
+          &nbsp;•&nbsp;
+          <img src="https://img.shields.io/github/v/release/AhmedContainAssem/auto-clicker?label=Latest&style=flat-square&color=00f3ff" alt="Latest Release" />
+        </sub>
+      </p>
+      <hr/>
+      <p align="left">
+        <b>How to use (3 simple steps):</b><br/>
+        1️⃣ <b>Download:</b> Click the big link above to save <code>AutoClickerPro.exe</code>.<br/>
+        2️⃣ <b>Open:</b> Double-click <code>AutoClickerPro.exe</code> and click <b>Yes</b> when Windows asks for Administrator permission (required so games like Genshin Impact accept the keypresses).<br/>
+        3️⃣ <b>Start / Stop:</b> Press <b><code>F6</code></b> anytime inside your game to turn it <b>ON</b> or <b>OFF</b> (or click the small floating box in Borderless Windowed mode; <b>right-click</b> it to change the key or speed).
+      </p>
+    </td>
+  </tr>
+</table>
 
 <br/>
 
