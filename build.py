@@ -65,6 +65,7 @@ def build():
         "--clean",
         "--noconsole",
         "--onefile",
+        "--uac-admin",
         f"--name={app_name}",
     ]
 

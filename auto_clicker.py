@@ -27,8 +27,8 @@ class AutoClicker:
         delay=0.05,    # 50ms (20 CPS)
         humanize=True,
         jitter_amount=0.012,
-        min_dwell=0.015,
-        max_dwell=0.030
+        min_dwell=0.025,
+        max_dwell=0.045
     ):
         self.target = str(target).lower().strip()
         self.is_mouse = bool(is_mouse)
@@ -81,6 +81,9 @@ class AutoClicker:
         if self.is_running:
             self.is_running = False
             self._stop_event.set()
+            worker = self._thread
+            if worker is not None and worker.is_alive() and threading.current_thread() is not worker:
+                worker.join(timeout=0.3)
             self._release_safe()
 
     def _release_safe(self):
@@ -110,7 +113,7 @@ class AutoClicker:
             dwell = (
                 random.uniform(self.min_dwell, self.max_dwell)
                 if self.humanize
-                else 0.015
+                else self.min_dwell
             )
 
             # Fire hardware press
@@ -124,5 +127,5 @@ class AutoClicker:
             else:
                 sleep_time = base_delay
 
-            # Sleep without busy-wait
-            time.sleep(sleep_time)
+            # Event-driven sleep wakes immediately on stop()
+            self._stop_event.wait(sleep_time)

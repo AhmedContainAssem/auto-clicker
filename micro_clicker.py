@@ -36,11 +36,11 @@ SCANCODES = {
 
 class MOUSEINPUT(ctypes.Structure):
     _fields_ = [("dx", wintypes.LONG), ("dy", wintypes.LONG), ("mouseData", wintypes.DWORD),
-                ("dwFlags", wintypes.DWORD), ("time", wintypes.DWORD), ("dwExtraInfo", ctypes.POINTER(wintypes.ULONG))]
+                ("dwFlags", wintypes.DWORD), ("time", wintypes.DWORD), ("dwExtraInfo", ctypes.c_size_t)]
 
 class KEYBDINPUT(ctypes.Structure):
     _fields_ = [("wVk", wintypes.WORD), ("wScan", wintypes.WORD), ("dwFlags", wintypes.DWORD),
-                ("time", wintypes.DWORD), ("dwExtraInfo", ctypes.POINTER(wintypes.ULONG))]
+                ("time", wintypes.DWORD), ("dwExtraInfo", ctypes.c_size_t)]
 
 class HARDWAREINPUT(ctypes.Structure):
     _fields_ = [("uMsg", wintypes.DWORD), ("wParamL", wintypes.WORD), ("wParamH", wintypes.WORD)]
@@ -63,7 +63,9 @@ class MicroEngine:
         self._stop = threading.Event()
         self._is_win = hasattr(ctypes, "windll")
         self._u32 = ctypes.windll.user32 if self._is_win else None
-        self._extra = ctypes.c_ulong(0)
+        if self._u32:
+            self._u32.SendInput.argtypes = [wintypes.UINT, ctypes.POINTER(INPUT), ctypes.c_int]
+            self._u32.SendInput.restype = wintypes.UINT
         self._inp = INPUT()
         self._inp_ptr = ctypes.pointer(self._inp)
         self._sz = ctypes.sizeof(INPUT)
@@ -82,7 +84,7 @@ class MicroEngine:
         self._inp.union.ki.wScan = scancode
         self._inp.union.ki.dwFlags = flags
         self._inp.union.ki.time = 0
-        self._inp.union.ki.dwExtraInfo = ctypes.pointer(self._extra)
+        self._inp.union.ki.dwExtraInfo = 0
         if self._u32:
             self._u32.SendInput(1, self._inp_ptr, self._sz)
 
@@ -94,7 +96,7 @@ class MicroEngine:
         self._inp.union.mi.mouseData = 0
         self._inp.union.mi.dwFlags = flags
         self._inp.union.mi.time = 0
-        self._inp.union.mi.dwExtraInfo = ctypes.pointer(self._extra)
+        self._inp.union.mi.dwExtraInfo = 0
         if self._u32:
             self._u32.SendInput(1, self._inp_ptr, self._sz)
 
@@ -136,6 +138,14 @@ class MicroEngine:
 
 
 def main():
+    if "--no-elevate" not in sys.argv and sys.platform == "win32":
+        try:
+            from win32_platform import relaunch_as_admin
+            if relaunch_as_admin():
+                sys.exit(0)
+        except ImportError:
+            pass
+
     engine = MicroEngine()
     if tk is None:
         print("[!] Headless environment detected (tkinter not installed). MicroEngine initialized successfully.")
@@ -150,6 +160,11 @@ def main():
     root.geometry("60x60+100+100")
     root.overrideredirect(True)
     root.attributes("-topmost", True, "-alpha", 0.88)
+    try:
+        from win32_platform import apply_no_activate
+        apply_no_activate(root)
+    except ImportError:
+        pass
 
     f = tk.Frame(root, bg="#0f172a", highlightbackground="#38bdf8", highlightthickness=1)
     f.pack(fill="both", expand=True)

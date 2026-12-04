@@ -50,7 +50,7 @@
 <table>
   <tr>
     <td align="center" width="240"><b>🕹️ DirectInput Kernel Scancodes</b><br/><sub>Hardware-level <code>KEYEVENTF_SCANCODE</code> bypasses software anti-macros.</sub></td>
-    <td align="center" width="240"><b>🧲 50×50 Magnetic HUD</b><br/><sub>Frameless draggable widget that snaps neatly to display boundaries.</sub></td>
+    <td align="center" width="240"><b>🧲 62×62 Non-Activating HUD</b><br/><sub>Frameless draggable widget with <code>WS_EX_NOACTIVATE</code> that snaps to display boundaries.</sub></td>
     <td align="center" width="240"><b>⏱️ 1ms High-Precision Timer</b><br/><sub>Synchronized with <code>timeBeginPeriod(1)</code> for exact sub-millisecond cadence.</sub></td>
     <td align="center" width="240"><b>📥 Zero-Dep System Tray</b><br/><sub>Native Win32 64-bit <code>Shell_NotifyIconW</code> with quick toggle & clean exit.</sub></td>
   </tr>
@@ -100,8 +100,8 @@
 | 🧠 **Memory Footprint** | **~7.8 MB RAM** | Pre-allocated static ctypes buffers (0 GC pauses) |
 | ⏱️ **Timer Resolution** | **1.0 ms (`timeBeginPeriod`)** | High-precision multimedia kernel clock |
 | 💻 **CPU Overhead** | **&lt; 0.05% CPU** | Zero polling; event-driven worker loops |
-| 🎯 **Default Key** | **`F` Key** (Configurable to any key or mouse button) | Rapid spam, burst, or hold mode |
-| 🧲 **HUD Dimensions** | **50 × 50 px** | Topmost frameless overlay with 4-way edge snap |
+| 🎯 **Default Key** | **`F` Key** (Configurable to any key or mouse button) | Rapid spam or continuous hold mode |
+| 🧲 **HUD Dimensions** | **62 × 62 px** | Topmost non-activating overlay with 4-way edge snap |
 | ⌨️ **Global Hotkey** | **`F6` (Configurable VK Code)** | Seamless toggle inside fullscreen 3D games |
 | 📦 **Packaging** | **Zero External Dependencies** | Standalone ~12MB portable executable |
 
@@ -175,12 +175,13 @@
 
 | Module | Architectural Responsibility |
 |---|---|
-| 🚀 **`main.py`** | Application lifecycle orchestration, Per-Monitor V2 DPI Awareness (`SetProcessDpiAwareness`), configuration parsing, and graceful shutdown signal management. |
-| ⚡ **`auto_clicker.py`** | High-cadence automation engine supporting **Rapid Click**, **Burst Fire**, and **Continuous Hold** with Gaussian anti-cheat jitter. |
+| 🚀 **`main.py`** | Application lifecycle orchestration, UAC elevation launch, Per-Monitor V2 DPI Awareness (`SetProcessDpiAwareness`), config persistence, and shutdown management. |
+| ⚡ **`auto_clicker.py`** | High-cadence automation engine supporting **Rapid** and **Hold** modes with randomized dwell and timing jitter. |
 | 🕹️ **`hardware_input.py`** | Native Win32 `SendInput` driver mapping virtual keys to DirectInput Scancodes (`0x21` for F, `0x11` for W, etc.) with 0 GC object recreation. |
-| 🧲 **`overlay_ui.py`** | Micro 50×50 px frameless Tkinter overlay, magnetic 4-edge snap math, opacity transitions, and real-time state badge rendering. |
+| 🧲 **`overlay_ui.py`** | Micro 62×62 px frameless non-activating Tkinter overlay, magnetic 4-edge snap math, and real-time state badge rendering. |
+| 🪟 **`win32_platform.py`** | UAC elevation (`ShellExecuteW`), `WS_EX_NOACTIVATE` + `WM_MOUSEACTIVATE` focus preservation, and frozen `.exe` path resolution. |
 | 📥 **`tray_manager.py`** | Zero-dependency 64-bit `Shell_NotifyIconW` system tray manager running its own native Win32 window message pump. |
-| 🔨 **`build.py`** | Automated compilation pipeline: cache purging, icon embedding, and one-click PyInstaller standalone binary generation. |
+| 🔨 **`build.py`** | Automated compilation pipeline: cache purging, icon embedding, `--uac-admin` manifest, and PyInstaller standalone binary generation. |
 
 <br/>
 
@@ -240,7 +241,7 @@ MicroClicker Pro runs using **100% Python Standard Library**:
 git clone https://github.com/AhmedContainAssem/auto-clicker.git
 cd auto-clicker
 
-# Launch the app
+# Launch the app (auto-elevates via UAC for elevated games; pass --no-elevate to skip)
 python main.py
 ```
 
@@ -279,9 +280,9 @@ Settings are persisted in `config.json` and can be edited on the fly:
 
 | Game / Use Case | Mode | Delay | Target | Humanize |
 |---|:---:|:---:|:---:|:---:|
-| ⚔️ **Action RPGs (Loot Spam)** | `rapid` | `0.04s` | `f` | `true` |
-| ⛏️ **Minecraft (AFK Mining / Attack)** | `hold` / `rapid` | `0.60s` | `left_click` | `false` |
-| 🔫 **Shooters (Semi-Auto Burst)** | `burst` | `0.08s` | `left_click` | `true` |
+| ⚔️ **Genshin Impact / ARPGs (Dialogue & Loot)** | `rapid` | `0.05s` | `f` | `true` |
+| ⛏️ **Minecraft (AFK Mining / Attack)** | `hold` / `rapid` | `0.60s` | `left` | `false` |
+| 🔫 **Shooters (Semi-Auto Rapid Fire)** | `rapid` | `0.08s` | `left` | `true` |
 | 🛡️ **MMO Skill Rotations** | `rapid` | `0.10s` | `1` | `true` |
 
 <br/>
@@ -308,14 +309,15 @@ Settings are persisted in `config.json` and can be edited on the fly:
 auto-clicker/
 │
 ├── main.py                 # Orchestration, DPI Awareness, Global Hotkeys
-├── auto_clicker.py         # Multi-mode engine (Rapid, Burst, Hold, Gaussian Jitter)
+├── auto_clicker.py         # Rapid/Hold engine with timing jitter
 ├── hardware_input.py       # DirectInput Scancode driver & 1ms Kernel Timers
-├── overlay_ui.py           # 50x50 Magnetic HUD, Edge Snapping, Theme Badges
+├── overlay_ui.py           # 62x62 Non-Activating Magnetic HUD & Settings
+├── win32_platform.py       # UAC Elevation, WS_EX_NOACTIVATE, Frozen Paths
 ├── tray_manager.py         # Pure Win32 Shell_NotifyIconW 64-bit System Tray
 ├── generate_icon.py        # Native ICO builder (16x16, 32x32, 48x48)
-├── build.py                # PyInstaller build automation & cache cleanup
+├── build.py                # PyInstaller (--uac-admin) build automation
 ├── config.json             # Configuration & Hotkey storage
-├── test_clicker.py         # Automated unit test suite (0 GC memory leaks)
+├── test_clicker.py         # Automated unit test suite
 │
 ├── autoclicker.ico         # Embedded high-res application icon
 │

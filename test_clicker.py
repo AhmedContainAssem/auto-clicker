@@ -6,14 +6,18 @@ Tests memory integrity, hardware scancodes, timing precision, and state machine.
 import sys
 import os
 import time
+import ctypes
+import tempfile
 import unittest
+from unittest import mock
 
 # Ensure auto-clicker directory is in python path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from hardware_input import UltraLightHardwareInput, SCANCODES, EXTENDED_KEYS
+from hardware_input import UltraLightHardwareInput, INPUT, SCANCODES, EXTENDED_KEYS
 from auto_clicker import AutoClicker
 from micro_clicker import MicroEngine
+import win32_platform
 
 
 class TestHardwareInputScancodes(unittest.TestCase):
@@ -42,6 +46,15 @@ class TestHardwareInputScancodes(unittest.TestCase):
         ptr1 = self.hw._inp_ptr
         ptr2 = self.hw._inp_ptr
         self.assertEqual(ctypes_addressof(ptr1.contents), ctypes_addressof(ptr2.contents))
+
+    def test_input_struct_size_and_extrainfo(self):
+        """Ensure INPUT size matches Win32 ABI and dwExtraInfo defaults to 0."""
+        expected_size = 40 if sys.maxsize > 2**32 else 28
+        self.assertEqual(ctypes.sizeof(INPUT), expected_size)
+        self.hw.key_down('f')
+        self.assertEqual(self.hw._inp.union.ki.wScan, 0x21)
+        self.assertEqual(self.hw._inp.union.ki.dwExtraInfo, 0)
+        self.hw.key_up('f')
 
 
 def ctypes_addressof(obj):
@@ -93,6 +106,57 @@ class TestAutoClickerEngine(unittest.TestCase):
         time.sleep(0.05)
         st = micro.toggle()
         self.assertFalse(st)
+
+    def test_stop_interrupts_long_delay_immediately(self):
+        clicker = AutoClicker(target='f', mode='rapid', delay=2.0, humanize=False, min_dwell=0.005)
+        clicker.start()
+        time.sleep(0.03)
+        t0 = time.monotonic()
+        clicker.stop()
+        elapsed = time.monotonic() - t0
+        self.assertFalse(clicker.is_running)
+        self.assertLess(elapsed, 0.3)
+
+
+class TestWin32Platform(unittest.TestCase):
+    """Verifies frozen path resolution and non-activating overlay styles."""
+
+    def test_frozen_executable_resolves_app_dir_to_exe_folder(self):
+        anchor = os.path.abspath(__file__)
+        self.assertEqual(win32_platform.get_app_dir(anchor), os.path.dirname(anchor))
+        with mock.patch.object(sys, "frozen", True, create=True), \
+             mock.patch.object(sys, "executable", r"D:\Games\AutoClickerPro.exe"):
+            self.assertEqual(win32_platform.get_app_dir(anchor), r"D:\Games")
+
+    def test_bundled_resource_falls_back_to_meipass_when_missing_in_app_dir(self):
+        with tempfile.TemporaryDirectory() as app_dir, tempfile.TemporaryDirectory() as meipass_dir:
+            bundled = os.path.join(meipass_dir, "autoclicker.ico")
+            with open(bundled, "wb") as f:
+                f.write(b"ico")
+            anchor = os.path.join(app_dir, "main.py")
+            with mock.patch.object(sys, "frozen", True, create=True), \
+                 mock.patch.object(sys, "executable", os.path.join(app_dir, "AutoClickerPro.exe")), \
+                 mock.patch.object(sys, "_MEIPASS", meipass_dir, create=True):
+                self.assertEqual(win32_platform.get_resource_path("autoclicker.ico", anchor), bundled)
+
+    def test_overlay_with_no_activate_returns_ma_noactivate(self):
+        if sys.platform != "win32":
+            self.skipTest("Win32 only")
+        import tkinter as tk
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        root.overrideredirect(True)
+        root.geometry("62x62+100+100")
+
+        self.assertTrue(win32_platform.apply_no_activate(root))
+
+        u32 = ctypes.windll.user32
+        inner = root.winfo_id()
+        top_hwnd = u32.GetAncestor(inner, win32_platform.GA_ROOT) or inner
+        ma_root = u32.SendMessageW(top_hwnd, win32_platform.WM_MOUSEACTIVATE, top_hwnd, 0x02010001)
+        ma_inner = u32.SendMessageW(inner, win32_platform.WM_MOUSEACTIVATE, top_hwnd, 0x02010001)
+        self.assertEqual(ma_root, win32_platform.MA_NOACTIVATE)
+        self.assertEqual(ma_inner, win32_platform.MA_NOACTIVATE)
 
 
 class TestMagneticSnapping(unittest.TestCase):
@@ -150,6 +214,7 @@ if __name__ == '__main__':
     suite = unittest.TestLoader().loadTestsFromTestCase(TestHardwareInputScancodes)
     suite.addTests(unittest.TestLoader().loadTestsFromTestCase(TestAutoClickerEngine))
     suite.addTests(unittest.TestLoader().loadTestsFromTestCase(TestMagneticSnapping))
+    suite.addTests(unittest.TestLoader().loadTestsFromTestCase(TestWin32Platform))
     runner = unittest.TextTestRunner(verbosity=2)
     result = runner.run(suite)
     if result.wasSuccessful():

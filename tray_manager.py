@@ -9,6 +9,7 @@ import os
 import ctypes
 import threading
 import time
+from win32_platform import is_admin
 
 # Win32 Constants
 WM_USER = 0x0400
@@ -108,6 +109,7 @@ class SystemTrayManager:
         self.overlay_ui = overlay_ui
         self.on_exit_callback = on_exit_callback
         self.icon_path = icon_path if os.path.exists(icon_path) else None
+        self.is_elevated = is_admin()
 
         self._is_win = (sys.platform == "win32")
         self._hwnd = None
@@ -196,7 +198,11 @@ class SystemTrayManager:
             self._nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP
             self._nid.uCallbackMessage = WM_TRAYICON
             self._nid.hIcon = self._hicon
-            self._nid.szTip = "MicroClicker Pro (Press F6 to Toggle)"
+            self._nid.szTip = (
+                "MicroClicker Pro (Press F6 to Toggle)"
+                if self.is_elevated
+                else "MicroClicker Pro (No Admin — games may ignore input)"
+            )
 
             s32.Shell_NotifyIconW(NIM_ADD, ctypes.byref(self._nid))
             self._is_running = True
@@ -247,7 +253,7 @@ class SystemTrayManager:
             if cmd == CMD_TOGGLE:
                 act = self.clicker.toggle()
                 if self.overlay_ui and hasattr(self.overlay_ui, "root"):
-                    self.overlay_ui.root.after(0, lambda: self.overlay_ui.update_badge(act))
+                    self.overlay_ui.root.after(0, lambda a=act: self.overlay_ui.update_badge(a))
                 self.update_tooltip(f"MicroClicker: {'ACTIVE (ON)' if act else 'IDLE (OFF)'}")
             elif cmd == CMD_SHOW_HIDE:
                 if self.overlay_ui and hasattr(self.overlay_ui, "root"):
@@ -272,7 +278,10 @@ class SystemTrayManager:
             root.withdraw()
         else:
             root.deiconify()
-            root.attributes("-topmost", True)
+            if hasattr(self.overlay_ui, "restore_no_activate"):
+                self.overlay_ui.restore_no_activate()
+            else:
+                root.attributes("-topmost", True)
 
     def _window_proc(self, hwnd, msg, wparam, lparam):
         if msg == WM_TRAYICON:
@@ -284,7 +293,7 @@ class SystemTrayManager:
                 # Left Click on Tray: Quick Toggle
                 act = self.clicker.toggle()
                 if self.overlay_ui and hasattr(self.overlay_ui, "root"):
-                    self.overlay_ui.root.after(0, lambda: self.overlay_ui.update_badge(act))
+                    self.overlay_ui.root.after(0, lambda a=act: self.overlay_ui.update_badge(a))
                 self.update_tooltip(f"MicroClicker: {'ACTIVE (ON)' if act else 'IDLE (OFF)'}")
             elif evt == WM_LBUTTONDBLCLK:
                 if self.overlay_ui and hasattr(self.overlay_ui, "root"):

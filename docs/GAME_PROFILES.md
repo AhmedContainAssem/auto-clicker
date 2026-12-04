@@ -55,3 +55,17 @@ Bypasses hand strain during high-density endgame mapping and dungeon crawling. I
 
 ### Strategy
 Turns semi-automatic pistols, designated marksman rifles (DMRs), and burst weapons into smooth full-auto fire rates without hitting weapon fire-rate buffer locks.
+
+---
+
+## 5. Genshin Impact (Dialogue Skip & Auto-Loot)
+
+* **Game Engine:** Unity / DirectX 11 (Elevated Administrator Process)
+* **Recommended Target:** `f` (Interact / Skip Dialogue)
+* **Mode:** `rapid`
+* **Delay:** `0.05s` (Dwell: `25ms – 45ms`)
+* **Human Jitter:** `Enabled`
+
+### Strategy
+1. Run `AutoClickerPro.exe` (or `python main.py`) **as Administrator** so Windows UIPI permits `SendInput` and `F6` hotkey reads while the elevated game window has focus.
+2. Use **Borderless Windowed** mode if you want to click the floating HUD directly without minimizing; in **Exclusive Fullscreen**, toggle directly with **`F6`** so no external window interaction occurs.

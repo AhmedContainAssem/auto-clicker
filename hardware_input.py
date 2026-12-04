@@ -58,7 +58,7 @@ class MOUSEINPUT(ctypes.Structure):
         ("mouseData", wintypes.DWORD),
         ("dwFlags", wintypes.DWORD),
         ("time", wintypes.DWORD),
-        ("dwExtraInfo", ctypes.POINTER(wintypes.ULONG))
+        ("dwExtraInfo", ctypes.c_size_t)
     ]
 
 class KEYBDINPUT(ctypes.Structure):
@@ -67,7 +67,7 @@ class KEYBDINPUT(ctypes.Structure):
         ("wScan", wintypes.WORD),
         ("dwFlags", wintypes.DWORD),
         ("time", wintypes.DWORD),
-        ("dwExtraInfo", ctypes.POINTER(wintypes.ULONG))
+        ("dwExtraInfo", ctypes.c_size_t)
     ]
 
 class HARDWAREINPUT(ctypes.Structure):
@@ -101,6 +101,8 @@ class UltraLightHardwareInput:
         self._is_win = hasattr(ctypes, "windll")
         if self._is_win:
             self._user32 = ctypes.windll.user32
+            self._user32.SendInput.argtypes = [wintypes.UINT, ctypes.POINTER(INPUT), ctypes.c_int]
+            self._user32.SendInput.restype = wintypes.UINT
             # Enable 1ms timer resolution for OS sleep (prevents busy-wait CPU burn)
             try:
                 ctypes.windll.winmm.timeBeginPeriod(1)
@@ -108,10 +110,6 @@ class UltraLightHardwareInput:
                 pass
         else:
             self._user32 = None
-
-        # Pre-allocated reusable structures
-        self._extra = ctypes.c_ulong(0)
-        self._extra_ptr = ctypes.pointer(self._extra)
 
         # Pre-allocated single input struct & pointer
         self._inp = INPUT()
@@ -139,10 +137,15 @@ class UltraLightHardwareInput:
                 pass
         return 0x21  # Default to 'F'
 
+    def _dispatch(self):
+        if self._is_win and self._user32:
+            self._user32.SendInput(1, self._inp_ptr, self._sizeof_inp)
+
     def key_down(self, key_name: str):
-        sc = self._get_scancode(key_name)
+        normalized = key_name.lower().strip()
+        sc = self._get_scancode(normalized)
         flags = KEYEVENTF_SCANCODE
-        if key_name.lower() in EXTENDED_KEYS:
+        if normalized in EXTENDED_KEYS:
             flags |= KEYEVENTF_EXTENDEDKEY
 
         self._inp.type = INPUT_KEYBOARD
@@ -150,14 +153,14 @@ class UltraLightHardwareInput:
         self._inp.union.ki.wScan = sc
         self._inp.union.ki.dwFlags = flags
         self._inp.union.ki.time = 0
-        self._inp.union.ki.dwExtraInfo = self._extra_ptr
-        if self._is_win and self._user32:
-            self._user32.SendInput(1, self._inp_ptr, self._sizeof_inp)
+        self._inp.union.ki.dwExtraInfo = 0
+        self._dispatch()
 
     def key_up(self, key_name: str):
-        sc = self._get_scancode(key_name)
+        normalized = key_name.lower().strip()
+        sc = self._get_scancode(normalized)
         flags = KEYEVENTF_SCANCODE | KEYEVENTF_KEYUP
-        if key_name.lower() in EXTENDED_KEYS:
+        if normalized in EXTENDED_KEYS:
             flags |= KEYEVENTF_EXTENDEDKEY
 
         self._inp.type = INPUT_KEYBOARD
@@ -165,9 +168,8 @@ class UltraLightHardwareInput:
         self._inp.union.ki.wScan = sc
         self._inp.union.ki.dwFlags = flags
         self._inp.union.ki.time = 0
-        self._inp.union.ki.dwExtraInfo = self._extra_ptr
-        if self._is_win and self._user32:
-            self._user32.SendInput(1, self._inp_ptr, self._sizeof_inp)
+        self._inp.union.ki.dwExtraInfo = 0
+        self._dispatch()
 
     def mouse_down(self, button_name: str):
         btn = button_name.lower().strip()
@@ -191,9 +193,8 @@ class UltraLightHardwareInput:
         self._inp.union.mi.mouseData = data
         self._inp.union.mi.dwFlags = flags
         self._inp.union.mi.time = 0
-        self._inp.union.mi.dwExtraInfo = self._extra_ptr
-        if self._is_win and self._user32:
-            self._user32.SendInput(1, self._inp_ptr, self._sizeof_inp)
+        self._inp.union.mi.dwExtraInfo = 0
+        self._dispatch()
 
     def mouse_up(self, button_name: str):
         btn = button_name.lower().strip()
@@ -217,9 +218,8 @@ class UltraLightHardwareInput:
         self._inp.union.mi.mouseData = data
         self._inp.union.mi.dwFlags = flags
         self._inp.union.mi.time = 0
-        self._inp.union.mi.dwExtraInfo = self._extra_ptr
-        if self._is_win and self._user32:
-            self._user32.SendInput(1, self._inp_ptr, self._sizeof_inp)
+        self._inp.union.mi.dwExtraInfo = 0
+        self._dispatch()
 
     def trigger_press(self, target: str, is_mouse: bool, dwell_time: float = 0.020):
         """Dispatches press and release with hardware dwell time without allocating memory."""
