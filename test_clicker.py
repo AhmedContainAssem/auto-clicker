@@ -15,7 +15,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from hardware_input import UltraLightHardwareInput, INPUT, SCANCODES, EXTENDED_KEYS
-from auto_clicker import AutoClicker
+from auto_clicker import AutoClicker, HumanTimingProfile
 from micro_clicker import MicroEngine
 import win32_platform
 
@@ -116,6 +116,24 @@ class TestAutoClickerEngine(unittest.TestCase):
         elapsed = time.monotonic() - t0
         self.assertFalse(clicker.is_running)
         self.assertLess(elapsed, 0.3)
+
+    def test_human_timing_dwell_stays_within_frame_safe_bounds(self):
+        import random
+        profile = HumanTimingProfile(rng=random.Random(42))
+        dwells = [profile.sample_dwell(0.030, 0.065) for _ in range(100)]
+        self.assertTrue(all(0.030 <= d <= 0.065 for d in dwells))
+        self.assertGreater(max(dwells) - min(dwells), 0.010)
+
+    def test_human_timing_scales_proportionally_and_emits_micro_pauses(self):
+        import random
+        profile = HumanTimingProfile(rng=random.Random(7))
+        gaps = [profile.sample_sleep(base_delay=0.50, jitter_amount=0.012) for _ in range(100)]
+        self.assertTrue(all(g >= profile.MIN_SLEEP_SECONDS for g in gaps))
+        # Proportional jitter (~22% of 0.50s = 0.11s) exceeds fixed 0.012s cap
+        normal_spread = [g for g in gaps if g <= 0.65]
+        self.assertGreater(max(normal_spread) - min(normal_spread), 0.05)
+        # Periodic micro-pause produces occasional natural gaps above normal band
+        self.assertTrue(any(g > 0.65 for g in gaps))
 
 
 class TestWin32Platform(unittest.TestCase):

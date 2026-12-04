@@ -63,7 +63,7 @@ Turns semi-automatic pistols, designated marksman rifles (DMRs), and burst weapo
 * **Game Engine:** Unity / DirectX 11 (Elevated Administrator Process)
 * **Recommended Target:** `f` (Interact / Skip Dialogue)
 * **Mode:** `rapid`
-* **Delay:** `0.05s` (Dwell: `25ms – 45ms`)
+* **Delay:** `0.05s` (Dwell: `30ms – 65ms` bell-curve)
 * **Human Jitter:** `Enabled`
 
 ### Strategy

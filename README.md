@@ -115,7 +115,7 @@ Standard auto-clickers fail inside elevated Windows games because Windows **UIPI
 | File | Responsibility |
 |---|---|
 | [main.py](main.py) | UAC launch check, DPI awareness, `config.json` persistence, and `F6` hotkey listener |
-| [auto_clicker.py](auto_clicker.py) | `rapid` and `hold` worker loops with randomized dwell (`25–45ms`) and timing jitter |
+| [auto_clicker.py](auto_clicker.py) | `rapid` and `hold` worker loops with `HumanTimingProfile` (bell-curve `30–65ms` dwell, AR(1) tempo drift, and micro-pauses) |
 | [hardware_input.py](hardware_input.py) | Zero-allocation `ctypes` `SendInput` driver with DirectInput scancode mapping |
 | [overlay_ui.py](overlay_ui.py) | `62×62` floating HUD, 4-edge magnetic snapping, and Quick Settings dialog |
 | [win32_platform.py](win32_platform.py) | UAC elevation (`ShellExecuteW`), `MA_NOACTIVATE` subclassing, and frozen `.exe` path resolution |
