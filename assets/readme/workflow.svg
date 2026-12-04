@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="320" viewBox="0 0 1200 320"
+     role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">How MicroClicker Pro Works Inside Elevated Games</title>
+  <desc id="wf-desc">Three-step workflow: launch elevated via UAC to pass Windows UIPI, toggle with F6 or the non-activating HUD without minimizing the game, and dispatch DirectInput scancodes via SendInput.</desc>
+
+  <rect width="1200" height="320" rx="24" fill="#090d16"/>
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <text x="56" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#f8fafc">Why It Works Where Standard Clickers Fail</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(56, 86)">
+    <rect x="0" y="0" width="336" height="184" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="20" y="20" width="44" height="32" rx="8" fill="#1e293b"/>
+    <text x="42" y="42" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="800" fill="#38bdf8">01</text>
+    <text x="78" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f8fafc">UAC Elevation</text>
+    <text x="20" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#cbd5e1">Matches Admin game rights</text>
+    <text x="20" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#cbd5e1">so Windows UIPI allows</text>
+    <text x="20" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">F6 hotkeys and SendInput.</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M 402 178 L 424 178 M 415 169 L 425 178 L 415 187" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(432, 86)">
+    <rect x="0" y="0" width="336" height="184" rx="14" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+    <rect x="20" y="20" width="44" height="32" rx="8" fill="#064e3b"/>
+    <text x="42" y="42" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="800" fill="#4ade80">02</text>
+    <text x="78" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f8fafc">No Focus Steal</text>
+    <text x="20" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#cbd5e1">WS_EX_NOACTIVATE plus</text>
+    <text x="20" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#cbd5e1">MA_NOACTIVATE keeps the</text>
+    <text x="20" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">game focused on HUD clicks.</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M 778 178 L 800 178 M 791 169 L 801 178 L 791 187" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(808, 86)">
+    <rect x="0" y="0" width="336" height="184" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="20" y="20" width="44" height="32" rx="8" fill="#1e293b"/>
+    <text x="42" y="42" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="800" fill="#38bdf8">03</text>
+    <text x="78" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Scancode Driver</text>
+    <text x="20" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#cbd5e1">Sends KEYEVENTF_SCANCODE</text>
+    <text x="20" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#cbd5e1">with 25–45ms dwell and</text>
+    <text x="20" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">1ms timeBeginPeriod pacing.</text>
+  </g>
+</svg>
